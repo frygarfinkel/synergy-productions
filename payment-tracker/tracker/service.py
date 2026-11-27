@@ -37,8 +37,8 @@ def make_report(conn, today: date):
     db.set_meta(conn, "last_report_end", end)
     db.set_meta(conn, "last_report_at", today.isoformat())
     conn.commit()
-    out = db.BASE_DIR / "reports"
-    out.mkdir(exist_ok=True)
+    out = Path(os.environ.get("TRACKER_REPORT_DIR") or db.BASE_DIR / "reports")
+    out.mkdir(parents=True, exist_ok=True)
     (out / f"report-{end}.txt").write_text(text)
     (out / f"report-{end}.html").write_text(html)
     return cur.lastrowid, text, html

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_inv_table.html" import inv_table %}
+{% block body %}
+<h1>Invoices</h1>
+<p>
+<a href="?">All</a> · <a href="?direction=receivable">They owe me</a> · <a href="?direction=payable">I owe</a> ·
+<a href="?status=open{% if direction %}&direction={{ direction }}{% endif %}">Open only</a> ·
+<a href="?status=overdue{% if direction %}&direction={{ direction }}{% endif %}">Overdue</a> ·
+<a href="?status=paid{% if direction %}&direction={{ direction }}{% endif %}">Paid</a></p>
+<div class="card">{{ inv_table(rows, show_dir=True) }}</div>
+<a class="btn" href="{{ url_for('invoice_new') }}">+ Add invoice</a>
+{% endblock %}

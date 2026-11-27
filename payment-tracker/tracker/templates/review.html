@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Matches to review</h1>
+<p class="mut">These are possible matches I wasn't sure about. They don't count as paid until you confirm.</p>
+<div class="card">{% if rows %}<table><tr><th>Bank date</th><th>Bank description</th><th>Applies to</th><th>Amount</th><th>Sure?</th><th></th></tr>
+{% for p in rows %}<tr><td>{{ p.paid_date }}</td><td>{{ p.description }}</td>
+<td>{{ 'Client' if p.direction=='receivable' else 'Bill' }}: <a href="{{ url_for('invoice_view', iid=p.invoice_id) }}">{{ p.party }}</a> {{ p.invoice_number }} ({{ p.inv_total|money }})</td>
+<td>{{ p.amount_cents|money }}</td><td>{{ (p.confidence*100)|round|int }}%</td>
+<td><form class="inline" method="post" action="{{ url_for('review_action', pid=p.id, action='confirm') }}"><button>Confirm</button></form>
+<form class="inline" method="post" action="{{ url_for('review_action', pid=p.id, action='reject') }}"><button class="sec">Not a match</button></form></td></tr>{% endfor %}</table>
+{% else %}<p class="mut">Nothing to review. 🎉</p>{% endif %}</div>
+{% endblock %}

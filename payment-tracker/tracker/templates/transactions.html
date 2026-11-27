@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Bank activity</h1>
+<form method="post" enctype="multipart/form-data" class="card">
+<h2>Import a bank CSV</h2>
+<p class="mut">Chase: Accounts → your account → Download account activity → CSV. Re-importing is safe; duplicates are skipped.</p>
+<input type="file" name="csv" accept=".csv" required> <button>Import &amp; match</button></form>
+<div class="card"><table><tr><th>Date</th><th>Description</th><th>Amount</th><th>Matched?</th></tr>
+{% for t in rows %}<tr style="{{ 'opacity:.5' if t.ignored }}">
+<td>{{ t.tx_date }}</td><td>{{ t.description }}</td>
+<td class="{{ 'paid' if t.amount_cents>0 else 'overdue' }}">{{ t.amount_cents|money }}</td>
+<td>{% if t.ignored %}ignored <form class="inline" method="post" action="{{ url_for('tx_ignore', tid=t.id) }}"><button class="sec">Undo</button></form>
+{% elif t.unallocated <= 0 %}✔ matched
+{% else %}
+<form class="inline" method="post" action="{{ url_for('tx_assign', tid=t.id) }}">
+<select name="invoice_id">{% for i in open_inv if (i.direction=='receivable') == (t.amount_cents>0) %}
+<option value="{{ i.id }}">{{ i.party }} · {{ i.remaining_cents|money }} · due {{ i.due_date }}</option>{% endfor %}</select>
+<button class="sec">Assign</button></form>
+<form class="inline" method="post" action="{{ url_for('tx_ignore', tid=t.id) }}"><button class="sec">Ignore</button></form>
+{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="mut">No transactions yet. Import a CSV above.</td></tr>{% endfor %}</table></div>
+{% endblock %}

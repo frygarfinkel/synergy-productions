@@ -1,0 +1,8 @@
+data/
+uploads/
+reports/
+inbox/
+.env
+__pycache__/
+.pytest_cache/
+*.db

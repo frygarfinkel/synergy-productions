@@ -5,6 +5,11 @@ account, and get an update every 2 weeks.
 
 ## Run it (5 minutes)
 
+**Easiest:** double-click `start_tracker.bat` (Windows) or `start_tracker.command` (Mac; if it won't open,
+right-click → Open, or run `bash start_tracker.command` in Terminal). It installs what's needed, starts the app and opens your browser.
+
+Or by hand:
+
 ```bash
 cd payment-tracker
 pip install -r requirements.txt

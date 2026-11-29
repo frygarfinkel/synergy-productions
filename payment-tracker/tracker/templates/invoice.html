@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ inv.party }} <span class="tag {{ inv.status }}">{{ inv.label }}</span></h1>
+<div class="card">
+<p>{{ 'They owe you' if inv.direction=='receivable' else 'You owe them' }} <b>{{ inv.amount_cents|money }}</b>
+· invoice {{ inv.invoice_number or '—' }} · issued {{ inv.issue_date }} · due {{ inv.due_date }}</p>
+<p>Paid so far: <b>{{ inv.paid_cents|money }}</b> · Remaining: <b>{{ inv.remaining_cents|money }}</b></p>
+{% if inv.notes %}<p class="mut">{{ inv.notes }}</p>{% endif %}
+{% if inv.file_name %}<p><a href="{{ url_for('invoice_file', name=inv.file_name) }}">View attached file</a></p>{% endif %}</div>
+<div class="card"><h2>Payments</h2>
+{% if pays %}<table><tr><th>Date</th><th>Amount</th><th>Source</th><th>Status</th></tr>
+{% for p in pays %}<tr><td>{{ p.paid_date }}</td><td>{{ p.amount_cents|money }}</td>
+<td>{{ p.description or 'Recorded by hand' }}</td><td>{{ p.status }}{% if p.status=='pending' %} (<a href="{{ url_for('review') }}">review</a>){% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p class="mut">No payments yet.</p>{% endif %}
+<form method="post" action="{{ url_for('manual_payment', iid=inv.id) }}" style="margin-top:12px">
+<b>Record a payment by hand (cash, check…):</b><br>
+<input name="amount" placeholder="Amount" size="10" required inputmode="decimal"> <input type="date" name="date">
+<button class="sec">Add</button></form></div>
+<form method="post" action="{{ url_for('invoice_delete', iid=inv.id) }}" onsubmit="return confirm('Delete this invoice and its payment links?')">
+<button class="danger">Delete invoice</button></form>
+{% endblock %}

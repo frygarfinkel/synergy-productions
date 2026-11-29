@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Updates</h1><div class="card">
+{% for r in rows %}<p><a href="{{ url_for('report_view', rid=r.id) }}">{{ r.period_start }} → {{ r.period_end }}</a> <span class="mut">created {{ r.created_at }}</span></p>
+{% else %}<p class="mut">No updates yet. Use “Run check” on the dashboard, or schedule <code>run_check.py</code>.</p>{% endfor %}</div>
+{% endblock %}

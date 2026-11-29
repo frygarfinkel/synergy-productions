@@ -1,0 +1,11 @@
+INVOICE
+Invoice # INV-1042
+Invoice Date: November 3, 2026
+Payment terms: Net 15
+Bill To:
+Acme Consulting LLC
+123 Main St
+
+Services rendered         $1,400.00
+Tax                         $100.00
+Total Due: $1,500.00

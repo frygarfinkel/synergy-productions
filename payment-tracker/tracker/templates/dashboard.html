@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_inv_table.html" import inv_table %}
+{% block body %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+<h1 style="margin:0">Dashboard</h1>
+<form method="post" action="{{ url_for('run_check') }}"><button>Run check &amp; make update now</button></form></div>
+<div class="grid">
+<div class="stat"><small>Owed to you</small><div class="paid">{{ owed_to_me|money }}</div></div>
+<div class="stat"><small>Overdue from clients</small><div class="overdue">{{ recv_overdue|length }}</div></div>
+<div class="stat"><small>You owe</small><div class="unpaid">{{ i_owe|money }}</div></div>
+<div class="stat"><small>Last update</small><div style="font-size:18px">{{ last_report or 'never' }}</div></div>
+</div>
+{% if pending_count %}<div class="flash">{{ pending_count }} possible match(es) need your OK → <a href="{{ url_for('review') }}">Review</a></div>{% endif %}
+<div class="card"><h2>Clients who owe you</h2>{{ inv_table(recv) }}</div>
+<div class="card"><h2>Bills you owe (overdue or due within 14 days)</h2>{{ inv_table(pay_soon) }}</div>
+{% endblock %}

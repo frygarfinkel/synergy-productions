@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Names on bank statements</h1>
+<p class="mut">If a client shows up on Chase as something different (e.g. “ACME PMT”), list those names here, comma-separated, so deposits match automatically.</p>
+<div class="card">{% for p in rows %}
+<form method="post" class="row" style="align-items:end;margin-bottom:8px"><input type="hidden" name="id" value="{{ p.id }}">
+<div><b>{{ p.name }}</b></div><div style="flex:3"><input name="aliases" value="{{ p.aliases }}" placeholder="e.g. ACME PMT, ACME CONSULTING" style="width:100%"></div>
+<div><button class="sec">Save</button></div></form>
+{% else %}<p class="mut">Names appear here after you add invoices.</p>{% endfor %}</div>
+{% endblock %}

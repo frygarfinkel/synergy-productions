@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Add invoice</h1>
+<form method="post" enctype="multipart/form-data" class="card">
+<label>Type</label>
+<select name="direction"><option value="receivable" {{ 'selected' if f.direction=='receivable' }}>A client owes me</option>
+<option value="payable" {{ 'selected' if f.direction=='payable' }}>I owe someone (bill)</option></select>
+
+<h2 style="margin-top:18px">Option 1 — upload the invoice or paste its text</h2>
+<p class="mut">PDF (with selectable text), TXT, or an image. Text PDFs and pasted text are auto-read; images are stored but not read.</p>
+<input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt">
+{% if f.file_name %}<p class="mut">Attached: <a href="{{ url_for('invoice_file', name=f.file_name) }}">file</a></p>
+<input type="hidden" name="file_name" value="{{ f.file_name }}">{% endif %}
+<label>…or paste the invoice text</label><textarea name="paste" rows="5" style="width:100%">{{ f.paste }}</textarea>
+<p><button type="submit" name="action" value="extract" class="sec">Read it &amp; fill in the fields</button></p>
+
+<h2 style="margin-top:18px">Option 2 — type it in (check the fields either way)</h2>
+<div class="row">
+<div><label>Client / vendor name</label><input name="party" value="{{ f.party }}" style="width:100%" required></div>
+<div><label>Invoice #</label><input name="invoice_number" value="{{ f.invoice_number }}" style="width:100%"></div></div>
+<div class="row">
+<div><label>Amount ($)</label><input name="amount" value="{{ f.amount }}" style="width:100%" required inputmode="decimal"></div>
+<div><label>Issue date</label><input type="date" name="issue_date" value="{{ f.issue_date }}" style="width:100%"></div>
+<div><label>Due date</label><input type="date" name="due_date" value="{{ f.due_date }}" style="width:100%" required></div></div>
+<label>Notes</label><input name="notes" value="{{ f.notes }}" style="width:100%">
+<p><button type="submit" name="action" value="save">Save invoice</button></p>
+</form>
+{% endblock %}
